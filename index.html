@@ -15,6 +15,16 @@
     <link rel="preload" href="glitch_E.webp" as="image">
     <link rel="preload" href="glitch_R.webp" as="image">
     <link rel="preload" href="glitch_A.webp" as="image">
+    <link rel="preload" href="MCS.webp" as="image">
+    <link rel="preload" href="MGB.webp" as="image">
+    <link rel="preload" href="MBE.webp" as="image">
+    <link rel="preload" href="BMI.webp" as="image">
+    <link rel="preload" href="MA.webp" as="image">
+    <link rel="preload" href="MWCC.webp" as="image">
+    <link rel="preload" href="IM.webp" as="image">
+    <link rel="preload" href="TMC.webp" as="image">
+    <link rel="preload" href="EDP.webp" as="image">
+    <link rel="preload" href="IATAC.webp" as="image">
 
     <style>
         :root {
@@ -511,6 +521,102 @@
             transform: translateZ(0);
         }
 
+        /* ═══════════════════════════════════════════════════════════
+           SUBMODAL — Clonado de index02M para imágenes ampliadas
+           ═══════════════════════════════════════════════════════════ */
+        #submodal-backdrop {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+
+        #submodal-backdrop.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .submodal-box {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 2rem 1.5rem 1.5rem 1.5rem;
+            max-width: 85vw;
+            max-height: 85vh;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transform-origin: center center;
+        }
+
+        .submodal-scanlines {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 10;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.35) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+            background-size: 100% 3px, 6px 100%;
+            opacity: 0.75;
+            border-radius: 12px;
+        }
+
+        .submodal-box img {
+            max-width: 100%;
+            max-height: 75vh;
+            border-radius: 8px;
+            object-fit: contain;
+            display: block;
+            position: relative;
+            z-index: 2;
+        }
+
+        .submodal-close {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            color: #c88b32;
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            transition: color 0.2s ease;
+            z-index: 2010;
+            line-height: 1;
+        }
+
+        .submodal-close:hover {
+            color: #ffffff;
+        }
+
+        .modal-link {
+            color: #c88b32;
+            text-decoration: underline;
+            cursor: pointer;
+            font-weight: 600;
+            transition: color 0.2s ease;
+        }
+
+        .modal-link:hover {
+            color: #ffffff;
+        }
+
         @keyframes tvShutdown {
             0% { transform: scale(1, 1); filter: brightness(1); opacity: 1; }
             40% { transform: scale(1, 0.005); filter: brightness(3); opacity: 1; }
@@ -525,12 +631,12 @@
             100% { transform: scale(1, 1); filter: brightness(1); opacity: 1; }
         }
 
-        .modal-box.crt-entry {
+        .modal-box.crt-entry, .submodal-box.crt-entry {
             animation: tvTurnOn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards, hologramBoxGlow 3s ease-in-out infinite alternate;
             animation-delay: 0s, 0.4s;
         }
 
-        .modal-box.crt-exit {
+        .modal-box.crt-exit, .submodal-box.crt-exit {
             animation: tvShutdown 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
 
@@ -702,6 +808,17 @@
     </div>
 
     <!-- ═══════════════════════════════════════════════════════════
+         SUBMODAL — Clonado de index02M
+         ═══════════════════════════════════════════════════════════ -->
+    <div id="submodal-backdrop">
+        <div class="submodal-box" id="submodal-content-box">
+            <div class="submodal-scanlines"></div>
+            <span class="submodal-close" id="submodal-close-btn">&times;</span>
+            <img id="submodal-img" src="" alt="Imagen Intermedia">
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════
          ESCENA FINAL — Clonada de indexQuimeratrix
          ═══════════════════════════════════════════════════════════ -->
     <p id="completion-message" class="laser-burn-effect">HAS GANADO EL ACCESO AL SEGUNDO DE SIETE CÓDIGOS.
@@ -726,7 +843,17 @@ GUÁRDALO, TE SERÁ ÚTIL EN UN FUTURO CERCANO.</p>
             'glitch_M.webp', 
             'glitch_E.webp', 
             'glitch_R.webp', 
-            'glitch_A.webp'
+            'glitch_A.webp',
+            'MCS.webp',
+            'MGB.webp',
+            'MBE.webp',
+            'BMI.webp',
+            'MA.webp',
+            'MWCC.webp',
+            'IM.webp',
+            'TMC.webp',
+            'EDP.webp',
+            'IATAC.webp'
         ];
 
         allImagesToPreload.forEach(src => {
@@ -814,16 +941,16 @@ GUÁRDALO, TE SERÁ ÚTIL EN UN FUTURO CERCANO.</p>
                 content: [
                     { type: 'p', text: "Las fronteras entre disciplinas no siempre corresponden a las fronteras de los problemas reales. Por ello, QUIMERA favorece la interacción entre campos como:" },
                     { type: 'ul', items: [
-                        "Medicina y Ciencias de la Salud.",
-                        "Medicina Genómica y Biotecnología.",
-                        "Medicina Basada en Evidencia.",
-                        "Bioestadística y Metodología de la Investigación.",
-                        "Medical Affairs.",
-                        "Medical Writing y Comunicación Científica.",
-                        "Interpretación Médica.",
-                        "Traducción Médica y Científica.",
-                        "Educación y Desarrollo Profesional.",
-                        "Inteligencia Artificial y Tecnología Aplicada al Conocimiento."
+                        "<a href='#' class='modal-link' data-img='MCS.webp'>MEDICINA Y CIENCIAS DE LA SALUD.</a>",
+                        "<a href='#' class='modal-link' data-img='MGB.webp'>MEDICINA GENÓMICA Y BIOTECNOLOGÍA.</a>",
+                        "<a href='#' class='modal-link' data-img='MBE.webp'>MEDICINA BASADA EN EVIDENCIA.</a>",
+                        "<a href='#' class='modal-link' data-img='BMI.webp'>BIOESTADÍSTICA Y METODOLOGÍA DE LA INVESTIGACIÓN.</a>",
+                        "<a href='#' class='modal-link' data-img='MA.webp'>MEDICAL AFFAIRS.</a>",
+                        "<a href='#' class='modal-link' data-img='MWCC.webp'>MEDICAL WRITING Y COMUNICACIÓN CIENTÍFICA.</a>",
+                        "<a href='#' class='modal-link' data-img='IM.webp'>INTERPRETACIÓN MÉDICA.</a>",
+                        "<a href='#' class='modal-link' data-img='TMC.webp'>TRADUCCIÓN MÉDICA Y CIENTÍFICA.</a>",
+                        "<a href='#' class='modal-link' data-img='EDP.webp'>EDUCACIÓN Y DESARROLLO PROFESIONAL.</a>",
+                        "<a href='#' class='modal-link' data-img='IATAC.webp'>INTELIGENCIA ARTIFICIAL Y TECNOLOGÍA APLICADA AL CONOCIMIENTO.</a>"
                     ]},
                     { type: 'p', text: "La interdisciplinariedad de QUIMERA no significa mezclar disciplinas indiscriminadamente, sino conectarlas conservando el rigor, los métodos y los límites propios de cada una." }
                 ]
@@ -961,6 +1088,25 @@ GUÁRDALO, TE SERÁ ÚTIL EN UN FUTURO CERCANO.</p>
                     window.location.href = "https://quimerac3.github.io/";
                 }, 500);
             });
+
+            // ─── Submodal: close button y backdrop ───
+            const subBackdrop = document.getElementById('submodal-backdrop');
+            const subCloseBtn = document.getElementById('submodal-close-btn');
+
+            if (subCloseBtn) {
+                subCloseBtn.onclick = (e) => {
+                    e.preventDefault();
+                    closeSubmodal();
+                };
+            }
+
+            if (subBackdrop) {
+                subBackdrop.onclick = (e) => {
+                    if (e.target === subBackdrop) {
+                        closeSubmodal();
+                    }
+                };
+            }
         });
 
         const letters = document.querySelectorAll('.quimera-letter');
@@ -1161,7 +1307,7 @@ GUÁRDALO, TE SERÁ ÚTIL EN UN FUTURO CERCANO.</p>
                 if (item.type === 'p') {
                     let pElem = document.createElement('p');
                     pElem.className = 'laser-burn-effect';
-                    pElem.textContent = item.text;
+                    pElem.innerHTML = item.text;
                     modalBody.appendChild(pElem);
                     createdElements.push(pElem);
                 } else if (item.type === 'flow') {
@@ -1176,12 +1322,21 @@ GUÁRDALO, TE SERÁ ÚTIL EN UN FUTURO CERCANO.</p>
                     for (let liText of item.items) {
                         let liElem = document.createElement('li');
                         liElem.className = 'laser-burn-effect';
-                        liElem.textContent = liText;
+                        liElem.innerHTML = liText;
                         ulElem.appendChild(liElem);
                         createdElements.push(liElem);
                     }
                 }
             }
+
+            // ─── Wire-up de los enlaces internos → submodal con imagen ───
+            modalBody.querySelectorAll('.modal-link').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const imgSrc = link.getAttribute('data-img');
+                    openSubmodal(imgSrc);
+                });
+            });
 
             let closeContainer = document.createElement('div');
             closeContainer.className = 'laser-burn-effect';
@@ -1242,6 +1397,40 @@ GUÁRDALO, TE SERÁ ÚTIL EN UN FUTURO CERCANO.</p>
                     triggerClose();
                 }
             };
+        }
+
+        // ═══════════════════════════════════════════════════════════
+        // SUBMODAL — Clonado de index02M
+        // ═══════════════════════════════════════════════════════════
+        function openSubmodal(imgSrc) {
+            const subBackdrop = document.getElementById('submodal-backdrop');
+            const subBox = subBackdrop.querySelector('.submodal-box');
+            const subImg = document.getElementById('submodal-img');
+
+            if (!subBackdrop || !subBox || !subImg) return;
+
+            subImg.src = '';
+            subBox.classList.remove('crt-exit');
+            subBox.classList.add('crt-entry');
+            subBackdrop.classList.add('active');
+            subImg.src = imgSrc;
+        }
+
+        function closeSubmodal() {
+            const subBackdrop = document.getElementById('submodal-backdrop');
+            const subBox = subBackdrop.querySelector('.submodal-box');
+            const subImg = document.getElementById('submodal-img');
+
+            if (!subBackdrop || !subBox) return;
+
+            subBox.classList.remove('crt-entry');
+            subBox.classList.add('crt-exit');
+            subBackdrop.classList.remove('active');
+
+            setTimeout(() => {
+                subBox.classList.remove('crt-exit');
+                if (subImg) subImg.src = '';
+            }, 400);
         }
 
         function navigateToQuimeraPortal(event) {
